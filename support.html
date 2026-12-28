@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support – Notizissimo</title>
+  <meta name="description" content="Hilfe und Kontakt zur App Notizissimo.">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #0a6fe0;
+      --accent-soft: rgba(0, 122, 255, 0.1);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.16);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Kopfbereich */
+
+    .hero {
+      padding: 64px 0 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 6vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 600px;
+    }
+
+    h2 {
+      margin: 40px 0 16px;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Karten */
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 12px;
+    }
+
+    .contact h2 {
+      margin-top: 0;
+    }
+
+    .contact p {
+      margin: 0 0 16px;
+    }
+
+    .contact .hint {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      filter: brightness(1.08);
+    }
+
+    /* Häufige Fragen */
+
+    details.card {
+      padding: 0;
+    }
+
+    summary {
+      position: relative;
+      padding: 18px 52px 18px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "";
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: translateY(-30%) rotate(225deg);
+    }
+
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: var(--radius);
+    }
+
+    details > :not(summary) {
+      margin: 0 22px 16px;
+    }
+
+    details > :last-child {
+      margin-bottom: 20px;
+    }
+
+    details ul {
+      padding-left: 20px;
+    }
+
+    details li {
+      margin-bottom: 4px;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 1.6em;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    .faq-group {
+      margin: 28px 0 10px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Fußzeile */
+
+    .footer {
+      margin-top: 56px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .footer nav {
+      margin-bottom: 8px;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  
+    .legal p { margin: 0 0 12px; }
+    .legal h3 { margin: 18px 0 4px; font-size: 17px; }
+    .legal h3:first-child { margin-top: 0; }
+    .legal a, details a { color: var(--accent); overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Notizissimo</p>
+      <h1>Support</h1>
+      <p class="lead">Hier finden Sie Antworten auf häufige Fragen sowie die Möglichkeit, direkt Kontakt aufzunehmen.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card contact" aria-labelledby="kontakt">
+      <h2 id="kontakt">Kontakt</h2>
+      <p>Sie haben eine Frage, einen Fehler entdeckt oder einen Verbesserungsvorschlag? Schreiben Sie gerne eine E-Mail. Anfragen werden in der Regel innerhalb weniger Tage beantwortet.</p>
+      <a class="button" href="mailto:schoenborn.julian@gmx.de?subject=Support%20Notizissimo">schoenborn.julian@gmx.de</a>
+      <p class="hint">Am einfachsten schreiben Sie direkt aus der App unter <strong>Einstellungen</strong> › <strong>Support</strong>. Dann werden Gerätemodell, Systemversion und App-Version automatisch in den Betreff übernommen. Schreiben Sie von hier aus, nennen Sie diese Angaben bitte selbst und beschreiben Sie Ihr Anliegen möglichst genau.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Häufige Fragen</h2>
+
+      <h3 class="faq-group">Bibliothek und Dokumente</h3>
+
+      <details class="card">
+        <summary>Wie lege ich ein Notizbuch an?</summary>
+        <p>Tippen Sie in der Bibliothek auf <strong>+</strong> und dann auf <strong>Notizbuch</strong>. Sie wählen Papier, Farbe und auf Wunsch eine Titelseite. Ordner legen Sie an derselben Stelle an.</p>
+      </details>
+
+      <details class="card">
+        <summary>Welche Dateien kann ich importieren?</summary>
+        <p>Notizbücher aus Notizissimo, Dokumente aus GoodNotes 6, PDFs, Bilder und ZIP-Dateien damit, auch ganze Ordner. Wählen Sie in der Bibliothek <strong>+</strong> › <strong>Importieren</strong>, ziehen Sie Dateien in die App oder teilen Sie sie aus einer anderen App mit Notizissimo.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie öffne ich mehrere Dokumente gleichzeitig?</summary>
+        <p>Jedes Dokument bekommt einen eigenen Tab. Auf iPad und Mac ziehen Sie einen Tab an den Rand oder aus der Leiste heraus, um ihn in einem eigenen Fenster zu öffnen.</p>
+      </details>
+
+      <details class="card">
+        <summary>Ich habe etwas gelöscht. Kann ich es zurückholen?</summary>
+        <p>Gelöschte Dokumente liegen im <strong>Papierkorb</strong>. Sie finden ihn im Menü oben rechts in der Bibliothek. Halten Sie ein Dokument gedrückt und wählen Sie <strong>Wiederherstellen</strong>.</p>
+        <p>Eine gelöschte Seite holen Sie mit <strong>Widerrufen</strong> zurück, solange das Dokument geöffnet ist.</p>
+      </details>
+
+      <h3 class="faq-group">Schreiben und Zeichnen</h3>
+
+      <details class="card">
+        <summary>Der Finger zeichnet nicht. Was kann ich tun?</summary>
+        <p>Auf dem iPad schreibt zunächst nur der Apple Pencil, der Finger scrollt. Unter <strong>Einstellungen</strong> › <strong>Mit dem Finger zeichnen</strong> schalten Sie das um. Gescrollt und gezoomt wird dann mit zwei Fingern.</p>
+      </details>
+
+      <details class="card">
+        <summary>Welche Gesten gibt es?</summary>
+        <p>Mit zwei Fingern tippen widerruft, mit drei Fingern tippen wiederholt. Ein Doppeltipp auf den Apple Pencil wechselt zwischen Radierer und letztem Werkzeug, sofern der Stift das unterstützt.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie zeichne ich saubere Formen?</summary>
+        <p>Zeichnen Sie eine Linie, einen Kreis oder ein Rechteck und halten Sie den Stift am Ende kurz still. Die App macht daraus eine saubere Form. Mit dem Lasso ändern Sie später Größe, Farbe, Füllung und Rand.</p>
+      </details>
+
+      <details class="card">
+        <summary>Was machen Lineal und Magnet?</summary>
+        <p>Beide schalten Sie neben den Werkzeugen ein. Am <strong>Lineal</strong> ziehen Sie gerade Linien in jedem Winkel.</p>
+        <p>Der <strong>Magnet</strong> richtet Bilder, Textfelder und Formen beim Verschieben und Vergrößern an anderen Objekten und an der Seite aus. Liegt etwas genau in einer Linie, rastet es ein, und eine rote Linie zeigt, woran.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie füge ich eine Seite hinzu?</summary>
+        <p>Ziehen Sie am Ende des Dokuments weiter nach oben, bis der Ring voll ist, und lassen Sie los. Am Anfang des Dokuments geht das genauso. Andere Vorlagen und Titelseiten finden Sie unter <strong>+</strong>.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie verlinke ich eine Seite oder ein anderes Dokument?</summary>
+        <p>Markieren Sie Text in einem Textfeld oder wählen Sie <strong>+</strong> › <strong>Link</strong>. Ziel kann eine Internetseite, eine Seite in diesem oder ein anderes Dokument sein. Geöffnet wird der Link mit einem Tipp, am einfachsten im Modus <strong>Nur lesen</strong>.</p>
+      </details>
+
+      <h3 class="faq-group">Suche</h3>
+
+      <details class="card">
+        <summary>Warum wird meine Handschrift nicht gefunden?</summary>
+        <p>Prüfen Sie, ob unter <strong>Einstellungen</strong> › <strong>Handschrift und Bilder durchsuchen</strong> eingeschaltet ist. Neue Dokumente liest die App im Hintergrund, bei vielen Seiten dauert das beim ersten Mal eine Weile.</p>
+        <p>Unter <strong>Einstellungen</strong> › <strong>Erkannter Text</strong> sehen Sie, was auf jeder Seite gelesen wurde und was noch aussteht.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wird mein Text dafür ins Internet übertragen?</summary>
+        <p>Nein. Die Erkennung läuft auf Ihrem Gerät, und der Suchindex bleibt dort.</p>
+      </details>
+
+      <h3 class="faq-group">iCloud</h3>
+
+      <details class="card">
+        <summary>Wie funktioniert der Abgleich zwischen meinen Geräten?</summary>
+        <p>Ist <strong>Mit iCloud synchronisieren</strong> eingeschaltet, liegen Ihre Dokumente in Ihrem iCloud Drive und erscheinen auf allen Geräten mit demselben Apple Account. Änderungen in offenen Dokumenten kommen meist nach wenigen Sekunden an, alles Übrige in dem Tempo, das iCloud Drive vorgibt.</p>
+      </details>
+
+      <details class="card">
+        <summary>Meine Dokumente erscheinen nicht auf meinem anderen Gerät.</summary>
+        <p>Bitte prüfen Sie auf beiden Geräten:</p>
+        <ul>
+          <li>Derselbe Apple Account ist angemeldet, und iCloud Drive ist eingeschaltet.</li>
+          <li>In der App ist unter <strong>Einstellungen</strong> › <strong>iCloud</strong> die Synchronisation an.</li>
+          <li>Es besteht eine Internetverbindung, und im iCloud-Speicher ist noch Platz.</li>
+          <li>Der Stromsparmodus ist aus, denn er verzögert die Übertragung.</li>
+        </ul>
+      </details>
+
+      <details class="card">
+        <summary>Was bedeutet die Wolke an einem Dokument?</summary>
+        <p>Das Dokument liegt gerade nur in iCloud oder wird übertragen. Beim Öffnen wird es geladen. Soll es immer verfügbar sein, halten Sie es gedrückt und wählen Sie <strong>Immer auf dem Gerät behalten</strong>. Nach wie vielen Tagen Dokumente ausgelagert werden, legen Sie in den Einstellungen fest.</p>
+      </details>
+
+      <details class="card">
+        <summary>Was passiert, wenn ich die App lösche?</summary>
+        <p>Mit iCloud bleiben Ihre Dokumente dort erhalten und sind nach einer Neuinstallation wieder da, sofern sie vollständig übertragen waren. <strong>Ohne iCloud werden sie mit der App gelöscht.</strong> Exportieren Sie sie in diesem Fall vorher.</p>
+      </details>
+
+      <h3 class="faq-group">Export und GoodNotes 6</h3>
+
+      <details class="card">
+        <summary>Wie exportiere ich ein Dokument?</summary>
+        <p>Tippen Sie im geöffneten Dokument auf das Teilen-Symbol und wählen Sie GoodNotes 6, PDF oder Bild, für das ganze Dokument, die aktuelle oder bestimmte Seiten.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie bringe ich alle Dokumente nach GoodNotes 6?</summary>
+        <p>Wählen Sie in der Bibliothek im Menü <strong>Exportieren</strong> › <strong>Alles für GoodNotes 6 exportieren</strong>. Die ZIP-Datei öffnen Sie in GoodNotes 6 über <strong>Importieren</strong>. Ordner bleiben erhalten.</p>
+      </details>
+
+      <details class="card">
+        <summary>Gibt es beim Austausch mit GoodNotes 6 Einschränkungen?</summary>
+        <p>Handschrift, Textmarker, Formen, Texte, Bilder und PDFs bleiben bearbeitbar. Links zu <strong>anderen</strong> Dokumenten funktionieren nach dem Import in GoodNotes 6 nicht mehr, weil dort jedes Dokument eine neue Kennung bekommt. Links innerhalb eines Dokuments bleiben erhalten. Da das Format nicht von uns stammt, können spätere Fassungen von GoodNotes Änderungen mitbringen. Bewahren Sie wichtige Originale deshalb auf.</p>
+      </details>
+
+      <details class="card">
+        <summary>Gehört Notizissimo zu GoodNotes?</summary>
+        <p>Nein. Notizissimo ist ein unabhängiges Programm. Es besteht keine Verbindung zu Goodnotes Limited. Der Name wird nur verwendet, um das unterstützte Dateiformat zu benennen.</p>
+      </details>
+
+      <h3 class="faq-group">Fokusreisen</h3>
+
+      <details class="card">
+        <summary>Was sind Fokusreisen?</summary>
+        <p>Sie arbeiten, solange ein Zug oder ein Flugzeug unterwegs ist. Schalten Sie die Funktion unter <strong>Einstellungen</strong> › <strong>Fokus</strong> ein, tippen Sie in einem Dokument oben rechts auf das Symbol und wählen Sie eine Strecke. Mit <strong>Show your Pride</strong> fahren Zug und Flugzeug in Regenbogenfarben.</p>
+        <p>Fahrzeiten und Flugzeiten sind keine Fahrplanauskunft. Ihren Standort fragt die App nicht ab.</p>
+      </details>
+
+      <h3 class="faq-group">Hilfe bei Problemen</h3>
+
+      <details class="card">
+        <summary>Die App wurde unerwartet beendet.</summary>
+        <p>Öffnen Sie danach in der App <strong>Einstellungen</strong> › <strong>Support</strong>. Dort steht der Abschnitt <strong>Unerwartet beendet</strong> mit einem Protokoll, das Sie uns schicken können. Titel und Inhalte Ihrer Dokumente stehen nicht darin.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie setze ich Farben und Werkzeuge zurück?</summary>
+        <p>Unter <strong>Einstellungen</strong> › <strong>Werkzeuge zurücksetzen</strong>. Ihre Dokumente ändern sich dadurch nicht.</p>
+      </details>
+
+      <details class="card">
+        <summary>Welche App-Version nutze ich?</summary>
+        <p>Die Version steht ganz unten in den <strong>Einstellungen</strong>. Schreiben Sie uns aus der App heraus, steht sie automatisch im Betreff.</p>
+      </details>
+
+    </section>
+
+    <section aria-labelledby="hinweise">
+      <h2 id="hinweise">Marken und Quellen</h2>
+      <div class="card legal">
+      <h3>Goodnotes</h3>
+      <p>Notizissimo ist ein unabhängiges Programm und wird von Goodnotes Limited weder hergestellt noch unterstützt oder empfohlen. „Goodnotes“ ist eine Marke der Goodnotes Limited. Der Name wird nur verwendet, um anzugeben, welches Dateiformat die App lesen und schreiben kann. Die App enthält weder Programmcode noch Bilder, Vorlagen oder andere Bestandteile von Goodnotes.</p>
+      <h3>Apple</h3>
+      <p>Apple, Apple Pencil, iCloud, iPad, iPhone und Mac sind Marken der Apple Inc., eingetragen in den USA und anderen Ländern und Regionen.</p>
+      <h3>Strecken der Fokusreisen</h3>
+      <p>Strecken und Fahrzeiten der Züge sind aus dem offenen Fernverkehrsfahrplan der DB Vertrieb GmbH ausgewertet und gerundet (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, Quelle: data.deutschebahn.com). Sie sind keine Fahrplanauskunft, und es besteht keine Verbindung zur Deutschen Bahn. Die Flughäfen stammen von OurAirports, die Flugzeiten sind berechnet. Karten: Natural Earth.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="impressum">
+      <h2 id="impressum">Impressum</h2>
+      <div class="card legal">
+        <p>Angaben gemäß § 5 DDG</p>
+        <p>Julian Schönborn<br>Hackstraße 8/1<br>71642 Ludwigsburg<br>Deutschland</p>
+        <p>E-Mail: <a href="mailto:schoenborn.julian@gmx.de">schoenborn.julian@gmx.de</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="website">
+      <h2 id="website">Datenschutz auf dieser Website</h2>
+      <details class="card">
+        <summary>Datenschutzinformationen zum Hosting dieser Website</summary>
+        <p>Diese Supportseite wird auf einer Website bereitgestellt, die bei AwardSpace.com Ltd., Bulgarien (nachfolgend "AwardSpace"), gehostet wird. Verantwortlicher für die Website ist der im Impressum genannte Anbieter.</p>
+        <ul>
+        <li><strong>Keine eigene Datenerfassung:</strong> Wir selbst erheben und speichern über diese Website keine personenbezogenen Daten. Die Website verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge, keine Kontaktformulare und keine extern eingebundenen Inhalte oder Schriftarten.</li>
+        <li><strong>Server-Logfiles:</strong> Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch bedingt Verbindungsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite, die übertragene Datenmenge sowie Browser- und Betriebssysteminformationen. Diese Daten sind für den sicheren und stabilen Betrieb der Website erforderlich. Wir haben darauf keinen Zugriff und werten sie nicht aus.</li>
+        <li><strong>Auftragsverarbeitung:</strong> AwardSpace verarbeitet diese Daten in unserem Auftrag als Hosting-Anbieter. Hierzu besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.</li>
+        <li><strong>Standort:</strong> Der Anbieter hat seinen Sitz in Bulgarien und damit innerhalb der Europäischen Union. Eine Übermittlung in Drittländer durch uns findet nicht statt.</li>
+        <li><strong>Speicherdauer:</strong> Die Aufbewahrung der Server-Logfiles richtet sich nach den Vorgaben des Hosting-Anbieters.</li>
+        <li><strong>Verarbeitete Datenarten:</strong> Meta-/Kommunikationsdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, Browser- und Geräteinformationen).</li>
+        <li><strong>Betroffene Personen:</strong> Besucher der Website.</li>
+        <li><strong>Zwecke der Verarbeitung:</strong> Bereitstellung der Website, Gewährleistung von Sicherheit und Stabilität des Betriebs.</li>
+        <li><strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO) an der sicheren und effizienten Bereitstellung der Website.</li>
+        <li><strong>Kontakt per E-Mail:</strong> Schreiben Sie uns, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 S. 1 lit. b) und f) DSGVO). Wir löschen sie, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
+        <li><strong>Ihre Rechte:</strong> Sie haben nach Maßgabe der gesetzlichen Vorgaben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, der Verarbeitung zu widersprechen (Art. 15 bis 21 DSGVO). Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</li>
+        <li><strong>Weitere Informationen:</strong> Die Datenschutzhinweise des Hosting-Anbieters finden Sie unter <a href="https://www.awardspace.com/privacy-policy/" target="_blank" rel="noopener">https://www.awardspace.com/privacy-policy/</a>.</li>
+        </ul>
+        </details>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Julian Schönborn</p>
+    </div>
+  </footer>
+</body>
+</html>
