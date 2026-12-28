@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support – AIO Kalender</title>
+  <meta name="description" content="Hilfe und Kontakt zur App AIO Kalender.">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.1);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #98989d;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.16);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Kopfbereich */
+
+    .hero {
+      padding: 64px 0 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 6vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 600px;
+    }
+
+    h2 {
+      margin: 40px 0 16px;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Karten */
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 12px;
+    }
+
+    .contact h2 {
+      margin-top: 0;
+    }
+
+    .contact p {
+      margin: 0 0 16px;
+    }
+
+    .contact .hint {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      filter: brightness(1.08);
+    }
+
+    /* Häufige Fragen */
+
+    details.card {
+      padding: 0;
+    }
+
+    summary {
+      position: relative;
+      padding: 18px 52px 18px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "";
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: translateY(-30%) rotate(225deg);
+    }
+
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: var(--radius);
+    }
+
+    details > :not(summary) {
+      margin: 0 22px 16px;
+    }
+
+    details > :last-child {
+      margin-bottom: 20px;
+    }
+
+    details ul {
+      padding-left: 20px;
+    }
+
+    details li {
+      margin-bottom: 4px;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 1.6em;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.9em;
+      text-align: center;
+    }
+
+    .faq-group {
+      margin: 28px 0 10px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Fußzeile */
+
+    .footer {
+      margin-top: 56px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .footer nav {
+      margin-bottom: 8px;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">AIO Kalender</p>
+      <h1>Support</h1>
+      <p class="lead">Hier finden Sie Antworten auf häufige Fragen sowie die Möglichkeit, direkt Kontakt aufzunehmen.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card contact" aria-labelledby="kontakt">
+      <h2 id="kontakt">Kontakt</h2>
+      <p>Sie haben eine Frage, einen Fehler entdeckt oder einen Verbesserungsvorschlag? Schreiben Sie gerne eine E-Mail. Anfragen werden in der Regel innerhalb weniger Tage beantwortet.</p>
+      <a class="button" href="mailto:schoenborn.julian@gmx.de?subject=Support%20AIO%20Kalender">schoenborn.julian@gmx.de</a>
+      <p class="hint">Am einfachsten schreiben Sie direkt aus der App unter <strong>Optionen</strong> › <strong>Support</strong>. Dann werden Gerätemodell, Systemversion und App-Version automatisch in den Betreff übernommen. Schreiben Sie von hier aus, nennen Sie diese Angaben bitte selbst und beschreiben Sie Ihr Anliegen möglichst genau.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Häufige Fragen</h2>
+
+      <h3 class="faq-group">ToDos und Kalender</h3>
+
+      <details class="card">
+        <summary>Wie lege ich ein ToDo an?</summary>
+        <p>Tippen Sie oben rechts auf <strong>+</strong>. In der Monatsübersicht ist das Datum auf heute vorausgefüllt, in der Wochen- und Tagesansicht auf den gewählten Tag. Sie können es im Formular jederzeit ändern.</p>
+        <p>Für ein ToDo genügt ein Titel. Beschreibung, Uhrzeit, Kategorie, Erinnerung und Wiederholung sind optional.</p>
+      </details>
+
+      <details class="card">
+        <summary>Kann ein ToDo über mehrere Tage gehen?</summary>
+        <p>Ja. Schalten Sie im ToDo unter <strong>Datum</strong> den Schalter <strong>Mehrtägig</strong> ein und wählen Sie den letzten Tag unter <strong>Bis</strong>. Das ToDo erscheint dann an jedem Tag des Zeitraums und wird einmal für alle Tage abgehakt.</p>
+        <p>Mit Uhrzeit gilt <strong>Von</strong> für den ersten und <strong>Bis</strong> für den letzten Tag. Mehrtägige Termine aus dem Apple Kalender werden genauso übernommen.</p>
+      </details>
+
+      <details class="card">
+        <summary>Muss ich eine Uhrzeit angeben?</summary>
+        <p>Nein. Wählen Sie eine Uhrzeit, ist <strong>Von</strong> auf die nächste volle halbe Stunde und <strong>Bis</strong> auf eine halbe Stunde später vorausgefüllt.</p>
+        <p>Die Uhrzeit dient nur der Information. Die Reihenfolge der ToDos eines Tages bestimmen Sie selbst.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie ändere ich die Reihenfolge oder den Tag eines ToDos?</summary>
+        <p>Tippen Sie in der Wochen- und Tagesansicht oben rechts auf das Symbol mit den beiden Pfeilen und ziehen Sie die ToDos in die gewünschte Reihenfolge.</p>
+        <p>In der breiten Wochenansicht (iPad und Mac) ziehen Sie ToDos direkt an eine andere Stelle oder auf einen anderen Tag. Alternativ ändern Sie das Datum im ToDo.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie entferne ich einen einzelnen Termin einer Serie?</summary>
+        <p>Öffnen Sie den Termin und wählen Sie <strong>Diesen Termin ausblenden</strong>. Alle anderen Termine der Serie bleiben erhalten. Unter <strong>Ausgeblendete Termine</strong> an derselben Stelle sehen Sie alle ausgeblendeten Termine und blenden sie einzeln oder alle auf einmal wieder ein.</p>
+        <p><strong>Ganze Serie löschen</strong> entfernt dagegen alle Termine. Abhaken lassen sich die Termine einzeln.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie blende ich erledigte ToDos aus?</summary>
+        <p>Tippen Sie in der Wochen- oder Tagesansicht auf das Filtersymbol (Trichter). Dann sehen Sie nur noch unerledigte ToDos, das gefüllte Symbol zeigt den aktiven Filter. Der Filter gilt für beide Ansichten und bleibt gespeichert, bis Sie ihn wieder ausschalten.</p>
+      </details>
+
+      <details class="card">
+        <summary>Was bewirkt „Hohe Priorität“ bei einer Kategorie?</summary>
+        <p>Liegt an einem Tag ein unerledigtes ToDo einer solchen Kategorie, erscheinen die Punkte unter dem Tag in der Monats- und Wochenansicht in der Farbe der Kategorie. Den Schalter finden Sie beim Bearbeiten der Kategorie unter <strong>Optionen</strong> › <strong>Kategorien</strong>.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie übernehme ich Termine aus dem Apple Kalender?</summary>
+        <p>Schalten Sie unter <strong>Optionen</strong> › <strong>Funktionen</strong> die <strong>Apple Kalender Verknüpfung</strong> ein und erlauben Sie den Zugriff. Die App übernimmt dann die Termine der nächsten 6 Monate und hält sie automatisch aktuell.</p>
+        <p>Die Einstellungen der Verknüpfung werden über iCloud synchronisiert. Sie schalten sie also nur einmal ein. Den Zugriff auf den Apple Kalender müssen Sie aus Datenschutzgründen auf jedem Gerät einmal erlauben, die App fragt automatisch danach.</p>
+        <p>Unter <strong>Importierte Termine</strong> legen Sie für jeden Termin fest, ob er im Kalender der App erscheint. Mit <strong>Neue Termine direkt anzeigen</strong> erscheinen neue Termine automatisch. Über die Kalenderauswahl bestimmen Sie, welche Kalender berücksichtigt werden.</p>
+        <p>Eingeblendete Termine bearbeiten Sie wie jedes ToDo. Über <strong>Auf Original zurücksetzen</strong> holen Sie den Stand aus dem Apple Kalender zurück. Die App schreibt nie etwas in den Apple Kalender.</p>
+        <p>Löschen Sie einen Termin im Apple Kalender, verschwindet er auch aus der App, selbst wenn Sie ihn bearbeitet oder abgehakt haben. Schalten Sie einen Kalender in der Auswahl aus, verschwinden alle seine Termine aus der App, auch vergangene.</p>
+        <p>Schalten Sie die Verknüpfung aus, verschwinden die importierten Termine aus dem Kalender der App, aus den Widgets und aus den Erinnerungen. Ihre Änderungen bleiben erhalten und sind nach dem Einschalten wieder da.</p>
+        <p>Unter <strong>Optionen</strong> › <strong>Zurücksetzen</strong> › <strong>Apple Kalender Verknüpfung zurücksetzen</strong> setzen Sie alles auf Anfang: Die Verknüpfung wird ausgeschaltet, alle übernommenen Termine samt Ihrer Änderungen werden entfernt und die Einstellungen zurückgesetzt. Der Apple Kalender selbst bleibt unverändert.</p>
+      </details>
+
+      <details class="card">
+        <summary>Gibt es Widgets?</summary>
+        <p>Ja. Auf dem Home-Bildschirm gibt es das Widget <strong>Heute</strong> in drei Größen, auf dem Sperrbildschirm <strong>Nächstes ToDo</strong>. Drücken Sie lange auf den Bildschirm, wählen Sie <strong>Bearbeiten</strong> › <strong>Widget hinzufügen</strong> und suchen Sie nach <strong>ToDo</strong>.</p>
+        <p><strong>Heute</strong> zeigt zuerst die Termine mit Uhrzeit, die noch anstehen, danach die ToDos ohne Uhrzeit in Ihrer Reihenfolge. Termine, deren Zeit vorbei ist, die Sie aber noch nicht abgehakt haben, stehen unter <strong>Vergangen</strong>. Es zeigt so viel, wie hineinpasst. Im großen Widget folgt bei freiem Platz eine Vorschau auf morgen.</p>
+        <p>Ein Tippen auf ein Widget öffnet die App direkt beim heutigen Tag.</p>
+      </details>
+
+      <details class="card">
+        <summary>Was bedeutet „KW“ oben in der Wochenansicht?</summary>
+        <p>Ist zu wenig Platz für den Zeitraum der Woche, zeigt die App stattdessen die Kalenderwoche, z. B. <strong>KW 45</strong>. Mit den Pfeilen daneben blättern Sie zur vorigen oder nächsten Woche.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie gelange ich schnell zum aktuellen Monat zurück?</summary>
+        <p>Tippen Sie auf dem iPhone und dem iPad erneut auf den Tab <strong>Home</strong>. Auf dem Mac klicken Sie in der Monatsübersicht auf <strong>Heute</strong> oder verwenden das Tastenkürzel <kbd>⌘</kbd>&nbsp;<kbd>T</kbd>.</p>
+      </details>
+
+      <h3 class="faq-group">Erinnerungen</h3>
+
+      <details class="card">
+        <summary>Ich erhalte keine Erinnerungen. Was kann ich tun?</summary>
+        <p>Prüfen Sie, ob Mitteilungen für die App erlaubt sind. Öffnen Sie dazu auf dem iPhone und dem iPad die <strong>Einstellungen</strong>, auf dem Mac die <strong>Systemeinstellungen</strong>, und wählen Sie <strong>Mitteilungen</strong> und anschließend <strong>ToDo</strong>. Aktivieren Sie dort <strong>Mitteilungen erlauben</strong>.</p>
+        <p>Sind Mitteilungen ausgeschaltet, zeigt die App beim Bearbeiten eines ToDos unter <strong>Push-Benachrichtigung</strong> einen Hinweis.</p>
+        <p>Erinnerungen werden nur für Zeitpunkte in der Zukunft geplant. Ist ein Fokus wie „Nicht stören“ aktiv, erscheinen sie eventuell später.</p>
+      </details>
+
+      <h3 class="faq-group">Notizen und Einkaufslisten</h3>
+
+      <details class="card">
+        <summary>Welche Funktionen bietet der Notiz-Editor?</summary>
+        <ul>
+          <li>Beginnen Sie eine Zeile mit „- “ (Bindestrich und Leerzeichen), um eine Aufzählung zu starten.</li>
+          <li>Über das <strong>Etikett-Symbol</strong> weisen Sie der Notiz eine Kategorie zu.</li>
+          <li>Mit den <strong>Pfeilen</strong> machen Sie Änderungen rückgängig oder wiederholen sie.</li>
+          <li>Der <strong>Haken</strong> beendet die Bearbeitung und blendet die Tastatur aus.</li>
+          <li>Über das <strong>Kalendersymbol</strong> machen Sie aus der Notiz ein ToDo.</li>
+        </ul>
+      </details>
+
+      <details class="card">
+        <summary>Wie benenne ich Notizen und Einkaufslisten um oder lösche sie?</summary>
+        <p>Halten Sie einen Eintrag in der Übersicht gedrückt, auf dem Mac klicken Sie mit der rechten Maustaste darauf. Im Menü wählen Sie <strong>Umbenennen</strong> oder <strong>Löschen</strong>. Vor dem Löschen fragt die App nach.</p>
+        <p>Die Reihenfolge ändern Sie, indem Sie einen Eintrag gedrückt halten und an die gewünschte Stelle ziehen.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie entferne ich abgehakte Artikel?</summary>
+        <p>Tippen Sie in der Einkaufsliste oben rechts auf das Symbol mit Haken und Kreuz. Nach einer Rückfrage werden alle abgehakten Artikel entfernt. Einzelne Artikel löschen Sie durch Wischen nach links.</p>
+      </details>
+
+      <h3 class="faq-group">Finanzplaner</h3>
+
+      <details class="card">
+        <summary>Wie schalte ich den Finanzplaner ein oder aus?</summary>
+        <p>Der Finanzplaner ist eingeschaltet und im Tab <strong>Finanzen</strong> zu finden. Unter <strong>Optionen</strong> › <strong>Funktionen</strong> › <strong>Finanzplaner</strong> können Sie ihn aus- und wieder einschalten.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie funktioniert der Finanzplaner?</summary>
+        <ul>
+          <li>Über das <strong>Zahnrad</strong> oben rechts legen Sie das <strong>Gesamtbudget pro Monat</strong> und Ihre <strong>Ausgabeposten</strong> fest, z. B. Lebensmittel oder Freizeit.</li>
+          <li>Tippen Sie in der Übersicht auf das <strong>Gesamtbudget</strong>, ändern Sie es nur für den angezeigten Monat.</li>
+          <li>Unter jedem Posten fügen Sie Ausgaben hinzu. Ein Datum ist optional.</li>
+          <li>Die Übersicht oben zeigt Ausgaben und den Betrag, der <strong>noch verfügbar</strong> ist.</li>
+        </ul>
+      </details>
+
+      <details class="card">
+        <summary>Wie wechsle ich den Monat?</summary>
+        <p>Tippen Sie oben links auf den Monat, auf dem Mac auf das Kalendersymbol, und wählen Sie Monat und Jahr. Die App startet immer im aktuellen Monat und wechselt um Mitternacht automatisch in den neuen Monat.</p>
+      </details>
+
+      <details class="card">
+        <summary>Was passiert mit Ausgaben, wenn ich einen Posten entferne?</summary>
+        <p>Sie bleiben in den jeweiligen Monaten erhalten. Legen Sie später einen Posten mit demselben Namen an, ist er samt seiner alten Ausgaben wieder da.</p>
+      </details>
+
+      <h3 class="faq-group">Synchronisierung und Backup</h3>
+
+      <details class="card">
+        <summary>Kann ich Bereiche ausblenden, die ich nicht nutze?</summary>
+        <p>Ja. Unter <strong>Optionen</strong> › <strong>Funktionen</strong> schalten Sie <strong>Notizen</strong>, <strong>Einkaufslisten</strong> und den <strong>Finanzplaner</strong> ein oder aus. Dabei wird nur der Tab ausgeblendet. Die Daten bleiben erhalten, werden weiter synchronisiert und sind immer im Backup enthalten.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie funktioniert die Synchronisierung über iCloud?</summary>
+        <p>Ist sie eingeschaltet, werden alle Daten zwischen Ihren Geräten mit derselben Apple ID abgeglichen. Offline gemachte Änderungen werden übertragen, sobald wieder eine Internetverbindung besteht.</p>
+        <p>Den Schalter finden Sie unter <strong>Optionen</strong>. Eine Änderung wird nach einem Neustart der App wirksam. Schließen Sie die App dazu vollständig und öffnen Sie sie erneut.</p>
+      </details>
+
+      <details class="card">
+        <summary>Meine Daten erscheinen nicht auf meinem anderen Gerät.</summary>
+        <p>Bitte prüfen Sie auf beiden Geräten:</p>
+        <ul>
+          <li>Sie sind mit derselben Apple ID bei iCloud angemeldet.</li>
+          <li>In den iCloud-Einstellungen des Geräts ist <strong>ToDo</strong> eingeschaltet.</li>
+          <li>In der App ist unter <strong>Optionen</strong> die <strong>iCloud-Synchronisierung</strong> an.</li>
+          <li>Es besteht eine Internetverbindung.</li>
+        </ul>
+        <p>Den Status sehen Sie unter <strong>Optionen</strong>. Die erste Übertragung kann einige Minuten dauern.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie sichere ich meine Daten und stelle sie wieder her?</summary>
+        <p>Unter <strong>Optionen</strong> › <strong>Backup</strong> sichern Sie mit <strong>Alles als .txt exportieren</strong> sämtliche Daten als lesbare Textdatei. Speichern Sie sie zum Beispiel in der Dateien-App oder senden Sie sie an sich selbst. Auf dem Mac landet die Datei automatisch im Ordner <strong>Downloads</strong>, der Dateiname enthält Datum und Uhrzeit.</p>
+        <p>Das Backup enthält alle Bereiche, auch ausgeschaltete, samt Ihrer Sortierung. Ist die <strong>Apple Kalender Verknüpfung</strong> an, sind auch ihre Einstellungen und Ihre Änderungen an ausgeblendeten Terminen enthalten.</p>
+        <p>Über <strong>Backup importieren</strong> stellen Sie die Daten wieder her. Ist <strong>Duplikate beim Import überspringen</strong> an, werden vorhandene Einträge nicht doppelt angelegt.</p>
+      </details>
+
+      <h3 class="faq-group">Daten löschen und Sonstiges</h3>
+
+      <details class="card">
+        <summary>Wie lösche ich Daten?</summary>
+        <p>Unter <strong>Optionen</strong> › <strong>Aufräumen</strong> löschen Sie alle <strong>erledigten ToDos</strong> (wiederkehrende bleiben erhalten) und im Finanzplaner die <strong>vergangenen Monate</strong>.</p>
+        <p>Unter <strong>Optionen</strong> › <strong>Zurücksetzen</strong> löschen Sie <strong>alle Daten</strong> (inklusive Zurücksetzen der Apple Kalender Verknüpfung) oder gezielt nur <strong>Notizen</strong>, <strong>Einkaufslisten</strong>, den <strong>Finanzplaner</strong> oder die <strong>Apple Kalender Verknüpfung</strong>. Kategorien bleiben dabei immer erhalten.</p>
+        <p>Diese Vorgänge lassen sich nicht rückgängig machen. Erstellen Sie vorher am besten ein Backup. Bei aktiver iCloud-Synchronisierung werden die Daten auch auf Ihren anderen Geräten gelöscht.</p>
+      </details>
+
+      <details class="card">
+        <summary>Welche App-Version nutze ich?</summary>
+        <p>Die Version steht ganz unten im Tab <strong>Optionen</strong>. Schreiben Sie über den Bereich <strong>Support</strong> in der App eine E-Mail, wird sie automatisch in den Betreff übernommen.</p>
+      </details>
+
+      <details class="card">
+        <summary>Wie heißt die App auf meinem Gerät?</summary>
+        <p>Im App Store heißt die App „AIO Kalender“, auf dem Home-Bildschirm und in den Einstellungen Ihres Geräts erscheint sie als <strong>ToDo</strong>.</p>
+      </details>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <nav>
+        <a href="datenschutz.html">Datenschutzerklärung</a>
+      </nav>
+      <p>© <span id="year">2026</span> Julian Schönborn</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
